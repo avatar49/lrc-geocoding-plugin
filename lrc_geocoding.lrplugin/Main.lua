@@ -192,8 +192,10 @@ LrTasks.startAsyncTask(function()
             photo:setRawMetadata('gps', {
               latitude  = pt.lat,
               longitude = pt.lon,
-              altitude  = altitude,
             })
+            if altitude ~= nil then
+              photo:setRawMetadata('gpsAltitude', altitude)
+            end
           end)
           matched = matched + 1
 
